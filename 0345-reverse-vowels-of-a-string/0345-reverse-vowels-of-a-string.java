@@ -1,30 +1,32 @@
+import java.util.*;
+
 class Solution {
-    public static String reverseVowels(String s) {
+    public String reverseVowels(String s) {
 
-        String vowels = "aeiouAEIOU";
-        char[] chars = s.toCharArray();
-        int start = 0;
-        int end = chars.length - 1;
+        Set<Character> vowels = new HashSet<>(Arrays.asList('a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U'));
+        List<Character> vowelList = new ArrayList<>();
 
-        while (start < end) {
-
-            while(start < end && !vowels.contains(String.valueOf(chars[start]))) {
-                start++;
+        for(int i = 0; i < s.length(); i++){
+            if(vowels.contains(s.charAt(i))){
+                vowelList.add(s.charAt(i));
             }
-
-            while(start < end && !vowels.contains(String.valueOf(chars[end]))) {
-                end--;
-            }
-
-            char temp = chars[start];
-            chars[start] = chars[end];
-            chars[end] = temp;
-
-            start++;
-            end--;
         }
 
-        return new String(chars);
+        int index = vowelList.size() - 1;
+        StringBuilder sb = new StringBuilder();
 
+        for(int i = 0; i < s.length(); i++){
+            if(vowels.contains(s.charAt(i))){
+                sb.append(vowelList.get(index--));
+            }else {
+                sb.append(s.charAt(i));
+            }
+        }
+
+        return sb.toString();
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna

@@ -1,22 +1,18 @@
 class Solution {
     public int largestAltitude(int[] gain) {
+
+        int max = 0;
+        int total = 0;
         
-        int[] heights = new int[gain.length];
-        
-        int sum = 0;
-        
-        for(int i = 0;i<gain.length;i++){
-            sum += gain[i];
-            heights[i] = sum;
+        for(int i : gain){
+            total += i;
+            max =  Math.max(max,total);
         }
         
-        Arrays.sort(heights);
-        
-        if(heights[heights.length-1] < 0){
-            return 0;
-        }
-        
-        return heights[heights.length-1];
-        
+        return max;
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna

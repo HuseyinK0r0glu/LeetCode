@@ -1,20 +1,23 @@
 class Solution {
     public boolean isSubsequence(String s, String t) {
 
-        if(s.isEmpty()) return true;
+        int index = 0;
+        
+        if(s.length() == 0) return true;
 
-        int j = 0;
-
-        for(int i = 0; i < t.length() && j < s.length() ; i++) {
-
-            char targetChar = t.charAt(i);
-            char sourceChar = s.charAt(j);
-
-            if(targetChar == sourceChar) {
-                j++;
+        for(int i = 0; i < t.length(); i++) {
+            if(t.charAt(i) == s.charAt(index)) {
+                index++;
+                if (index == s.length()) {
+                    return true;
+                }
             }
         }
 
-        return j == s.length();
+        return false;
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna

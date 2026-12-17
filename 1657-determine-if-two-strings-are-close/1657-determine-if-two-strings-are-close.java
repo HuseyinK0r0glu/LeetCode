@@ -1,7 +1,32 @@
 class Solution {
     public boolean closeStrings(String word1, String word2) {
 
-        Map<Character, Integer> map1 = new HashMap<>();
+        if(word1.length() != word2.length()) return false;
+
+        int[] chars1 = new int[26];
+        int[] chars2 = new int[26];
+
+        for(char c : word1.toCharArray()) {
+            chars1[c - 'a']++;
+        }
+
+        for(char c : word2.toCharArray()) {
+            chars2[c - 'a']++;
+            if(chars1[c - 'a'] == 0) return false;
+        }
+
+        Arrays.sort(chars1);
+        Arrays.sort(chars2);
+
+        for(int i = 0; i < 26; i++) {
+            if(chars1[i] != chars2[i]) return false;
+        }
+
+        return true;
+
+
+
+        /*Map<Character, Integer> map1 = new HashMap<>();
         Map<Character, Integer> map2 = new HashMap<>();
 
         for (char c : word1.toCharArray()) {
@@ -31,7 +56,7 @@ class Solution {
                 return false;
             }
         }
-        return occurencesMap.isEmpty();
+        return occurencesMap.isEmpty();*/
     }
 }
 

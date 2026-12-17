@@ -10,20 +10,20 @@ class Solution {
         int left = 0;
         int right = s.length() - 1;
         while (left < right) {
-            if (vowels.contains(s.charAt(left))) {
-                while(right > left && !vowels.contains(s.charAt(right))) {
-                    right--;
-                }
-                if(left > right) {
-                    break;
-                }
-                char c =  s.charAt(left);
-                sb.setCharAt(left, s.charAt(right));
-                sb.setCharAt(right, c);
-                right--;
+            while(right > left && !vowels.contains(s.charAt(left))) {
                 left++;
-                continue;
             }
+            
+            while(right > left && !vowels.contains(s.charAt(right))) {
+                right--;
+            }
+            if(left > right) {
+                break;
+            }
+            char c =  s.charAt(left);
+            sb.setCharAt(left, s.charAt(right));
+            sb.setCharAt(right, c);
+            right--;
             left++;
         }
 

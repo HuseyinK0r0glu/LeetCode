@@ -1,24 +1,42 @@
+import  java.util.*;
+
 class Solution {
     public List<List<Integer>> findDifference(int[] nums1, int[] nums2) {
-        
-        List<List<Integer>> list = new ArrayList<>();
+
+        List<List<Integer>> res = new  ArrayList<>();
+
         Set<Integer> set1 = new HashSet<>();
         Set<Integer> set2 = new HashSet<>();
-        
-        for(int num : nums1) set1.add(num);
-        for(int num : nums2) set2.add(num);
-        
-        for(int num : nums2) {
-            if(set1.contains(num)) set1.remove(num);
+        for(int i : nums1){
+            set1.add(i);
+        }
+
+        for(int i : nums2){
+            set2.add(i);
+        }
+
+        List<Integer> list1 = new  ArrayList<>();
+        List<Integer> list2 = new ArrayList<>();
+
+        for(int i : set1){
+            if(!set2.contains(i)){
+                list1.add(i);
+            }
+        }
+
+        for(int i : set2){
+            if(!set1.contains(i)){
+                list2.add(i);
+            }
         }
         
-        for(int num : nums1) {
-            if(set2.contains(num)) set2.remove(num);
-        }
+        res.add(list1);
+        res.add(list2);
+        return res;
         
-        list.add(new ArrayList<>(set1));
-        list.add(new ArrayList<>(set2));
-        
-        return list;
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna

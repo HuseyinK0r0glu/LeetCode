@@ -4,7 +4,32 @@ class Solution {
     public String reverseVowels(String s) {
 
         Set<Character> vowels = new HashSet<>(Arrays.asList('a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U'));
-        List<Character> vowelList = new ArrayList<>();
+
+        StringBuilder sb = new StringBuilder(s);
+
+        int left = 0;
+        int right = s.length() - 1;
+        while (left < right) {
+            if (vowels.contains(s.charAt(left))) {
+                while(right > left && !vowels.contains(s.charAt(right))) {
+                    right--;
+                }
+                if(left > right) {
+                    break;
+                }
+                char c =  s.charAt(left);
+                sb.setCharAt(left, s.charAt(right));
+                sb.setCharAt(right, c);
+                right--;
+                left++;
+                continue;
+            }
+            left++;
+        }
+
+        return sb.toString();
+
+        /*List<Character> vowelList = new ArrayList<>();
 
         for(int i = 0; i < s.length(); i++){
             if(vowels.contains(s.charAt(i))){
@@ -23,7 +48,7 @@ class Solution {
             }
         }
 
-        return sb.toString();
+        return sb.toString();*/
     }
 }
 

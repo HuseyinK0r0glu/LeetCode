@@ -1,23 +1,24 @@
 class Solution {
     public int removeDuplicates(int[] nums) {
         
-        int left = 0;
-        
-        for(int right=0;right<nums.length;right++){
-            
-            if(right == 0){
-                nums[left] = nums[right];
-                left++;
+        int putIndex = 0;
+        int index = 0;
+        int current = -101;
+
+        while(index < nums.length){
+            if(nums[index] == current) {
+                index++;
                 continue;
             }
-            
-            if(nums[right] != nums[right-1]){
-                nums[left] = nums[right];
-                left++;
-            }
+
+            current = nums[index++];
+            nums[putIndex++] = current;
         }
-        
-        return left;
-        
+
+        return putIndex;
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna

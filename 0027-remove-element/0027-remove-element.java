@@ -1,10 +1,13 @@
 class Solution {
     public int removeElement(int[] nums, int val) {
-
+        
         int index = 0;
-        for (int num : nums){
-            if (num != val) nums[index++] = num;
+
+        for(int i = 0;i<nums.length;i++){
+            if(nums[i] == val) continue;
+            nums[index++] = nums[i]; 
         }
+
         return index;
     }
 }

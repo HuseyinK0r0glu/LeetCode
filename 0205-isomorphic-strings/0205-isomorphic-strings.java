@@ -1,30 +1,32 @@
 class Solution {
     public boolean isIsomorphic(String s, String t) {
 
-        Map<Character,Character> mapS = new HashMap<>();
-        Map<Character,Character> mapT = new HashMap<>();
+        Map<Character,Character> map1 = new HashMap<>();
+        Map<Character,Character> map2 = new HashMap<>();
 
-        for(int i = 0;i<s.length();i++) {
+        for(int i = 0;i<s.length();i++){
+            
+            char c1 = s.charAt(i);
+            char c2 = t.charAt(i);
 
-            if(mapS.containsKey(s.charAt(i))) {
-                if(mapS.get(s.charAt(i)) != t.charAt(i)) {
-                    return false;
-                }
+            if(map1.containsKey(c1)){
+                if(map1.get(c1) != c2) return false; 
             }else {
-                mapS.put(s.charAt(i),t.charAt(i));
+                map1.put(c1,c2);
             }
 
-            if(mapT.containsKey(t.charAt(i))) {
-                if(mapT.get(t.charAt(i)) != s.charAt(i)) {
-                    return false;
-                }
+            if(map2.containsKey(c2)){
+                if(map2.get(c2) != c1) return false; 
             }else {
-                mapT.put(t.charAt(i),s.charAt(i));
+                map2.put(c2,c1);
             }
 
         }
 
         return true;
-
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna

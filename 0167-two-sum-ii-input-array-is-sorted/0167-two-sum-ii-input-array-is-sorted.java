@@ -1,44 +1,30 @@
 class Solution {
     public int[] twoSum(int[] numbers, int target) {
         
-        int[] indices = new int[2];
-        
-        for(int i=0;i<numbers.length;i++){
-            int secondTarget = target - numbers[i];
-            // binary search 
-            int secondValue = binarySearch(numbers,secondTarget);
-            if(secondValue != -1 && secondValue != i){
-                indices[0] = i + 1;
-                indices[1] = secondValue + 1;
-                Arrays.sort(indices);
-                return indices;
-            }
-        }
-        return indices;
-        
-    }
-    
-    
-    public int binarySearch(int[] numbers,int target){
-        
-        int left = 0;
-        int right = numbers.length-1;
-        
-        while(left <= right){
-            
-            int mid = left + (right - left)/2;
-            
-            if(numbers[mid] == target){
-                return mid;
-            }else if(numbers[mid] > target){
-                right = mid -1;
+        int[] res = new int[2];
+
+        int l = 0;
+        int r = numbers.length-1;
+
+        while(l < r) {
+
+            int sum = numbers[r] + numbers[l];
+
+            if(sum == target) {
+                res[0] = l + 1;
+                res[1] = r + 1;
+                break;
+            }else if(sum < target){
+                l++;
             }else {
-                left = mid + 1;
+                r--;
             }
-            
+
         }
-        
-        return -1;
-        
+        return res;
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna

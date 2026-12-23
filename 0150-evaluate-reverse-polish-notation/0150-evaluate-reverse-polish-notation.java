@@ -1,39 +1,34 @@
 class Solution {
     public int evalRPN(String[] tokens) {
-        
-        Stack<Integer> stack = new Stack<>();
-        
-        for(String token : tokens){
-            
-            if(token.equals("*") || token.equals("/") || token.equals("+") || token.equals("-")){
-                
-                int o2 = stack.pop();
-                int o1 = stack.pop();
-                
-                int result = 0;
-                
-                if(token.equals("*")){
-                    result = o1 * o2;
+
+        Deque<Integer> stack = new ArrayDeque<>();
+
+        for(String s : tokens) {
+            if(isOperant(s)){
+                int num2 = stack.pop();
+                int num1 = stack.pop();
+                if(s.equals("+")){
+                    stack.push(num1 + num2);
+                }else if(s.equals("/")){
+                    stack.push(num1 / num2);
+                }else if(s.equals("*")){
+                    stack.push(num1 * num2);
+                }else {
+                    stack.push(num1 - num2);
                 }
-                if(token.equals("/")){
-                    result = o1 / o2;
-                }
-                if(token.equals("+")){
-                    result = o1 + o2;
-                }
-                if(token.equals("-")){
-                    result = o1 - o2;
-                }
-                
-                stack.push(result);
-            }else{
-                stack.push(Integer.parseInt(token));
+            }else {
+                stack.push(Integer.parseInt(s));
             }
-            
-            
         }
-        
         return stack.pop();
-        
     }
+
+    public boolean isOperant(String s) {
+        return s.equals("+") || s.equals("*") || s.equals("-") || s.equals("/");
+    }
+
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna

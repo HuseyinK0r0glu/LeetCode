@@ -1,21 +1,30 @@
 class Solution {
     public int lengthOfLongestSubstring(String s) {
         
-        Set<Character> set = new HashSet<>();
-     
-        int left = 0;
         int max = 0;
-        
-        for(int right = 0;right<s.length();right++){
-            while(set.contains(s.charAt(right))){
-                set.remove(s.charAt(left++));
+        Set<Character> set = new HashSet<>();
+        int current = 0;
+
+        for(int i = 0;i<s.length();i++){
+
+            char c = s.charAt(i);
+
+            if(!set.contains(c)){
+                current++;
+                max = Math.max(current,max);
+                set.add(c);
+            }else {
+                while(s.charAt(i-current) != c){
+                    set.remove(s.charAt(i-current));
+                    current--;
+                }
             }
-            
-            set.add(s.charAt(right));
-            max = Math.max(max,right - left + 1);
+
         }
-        
-        
         return max;
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna

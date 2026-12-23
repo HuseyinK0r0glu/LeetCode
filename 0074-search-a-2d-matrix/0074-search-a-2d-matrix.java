@@ -1,26 +1,32 @@
 class Solution {
     public boolean searchMatrix(int[][] matrix, int target) {
         
-        int left = 0;
-        int right = matrix.length * matrix[0].length - 1;
-        
-        int columnNumber = matrix[0].length;
-        
-        while(left <= right){
-            int mid = (left + right) / 2;
-            int row = mid/columnNumber;
-            int col = mid%columnNumber;
-            
-            if(matrix[row][col] == target){
+        int col = matrix[0].length;
+        int row = matrix.length;
+
+        int l = 0;
+        int r = row * col - 1;
+
+        while(l <= r) {
+
+            int mid = l + (r-l) / 2;
+
+            int targetsRow = mid / col;
+            int targetsCol = mid - ((targetsRow) * col);
+
+            if(matrix[targetsRow][targetsCol] == target){
                 return true;
-            }else if(matrix[row][col] > target){
-                right = mid - 1;
+            }else if(matrix[targetsRow][targetsCol] < target){
+                l = mid + 1;
             }else {
-                left = mid + 1;
+                r = mid - 1;
             }
         }
-        
-        // if we can't find the target 
+
         return false;
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna

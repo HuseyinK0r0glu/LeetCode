@@ -1,32 +1,28 @@
 class Solution {
     public boolean isHappy(int n) {
-
-        int copy = n;
         
         Set<Integer> set = new HashSet<>();
-        
-        while(true){
-            n = digitSquare(n);
-            if(set.contains(n)){
-                return false;
-            }
+
+        while(n != 1){
+
+            if(set.contains(n)) return false;
+
             set.add(n);
-            
-            if(n == 1){
-                return true;
+            int newN = 0;
+            while(n > 0) {
+                int digit = n % 10;
+                newN += digit * digit;
+                n /= 10;
             }
+
+            n = newN;
+
         }
-    }
-    
-    public int digitSquare(int n){
-        
-        int sum = 0;
-        
-        while(n > 0){
-            sum += Math.pow(n%10,2);
-            n /= 10;
-        }
-        
-        return sum;
+
+        return true;
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna

@@ -1,46 +1,30 @@
 class Solution {
     public String longestCommonPrefix(String[] strs) {
-        
-        if(strs.length == 1){
-            return strs[0];
-        }
-        
-        int least = strs[0].length();
-        String common = "";
-        for(int i=0;i<strs.length;i++){
-            if(strs[i].length() < least){
-                least = strs[i].length();
-            }
-        }
 
-        for(int j=0;j<least;j++){
-            boolean isCommon = false;
-            String commonPrefix = "";
-            for(int i=0;i<strs.length;i++){
-                if(i < strs.length-1){
-                    if(strs[i].charAt(j) == strs[i+1].charAt(j)){
-                        if(!isCommon){
-                            commonPrefix = commonPrefix + strs[i].charAt(j);
-                        }
-                    isCommon = true;
-                    
-                    }else {
-                    isCommon = false;
-                        if(common != ""){
-                            return common;
-                        }
-                    return "";
+        StringBuilder sb = new StringBuilder();
+
+        String first = strs[0];
+        int index = 0;
+
+        while(index < first.length()){
+            char c = first.charAt(index);
+            for(int i = 1;i<strs.length;i++){
+                String check = strs[i];
+                if(index >= check.length()){
+                    return sb.toString();
+                }
+                if(check.charAt(index) != c){
+                    return sb.toString();
                 }
             }
-                
+            sb.append(c);
+            index++;
         }
-            if(isCommon){
-                common = common + commonPrefix;
-            }
-    }
         
-    return common;
-
-        
+        return sb.toString();
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna

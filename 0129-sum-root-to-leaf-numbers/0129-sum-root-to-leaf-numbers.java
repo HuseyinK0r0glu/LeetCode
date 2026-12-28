@@ -14,25 +14,42 @@
  * }
  */
 class Solution {
-    private int total = 0;
-    
+
+    private int total;
+
     public int sumNumbers(TreeNode root) {
-        
-        dfs(root,"");
+            
+        total = 0;
+
+        if(root == null) return total;
+
+        int current = 0;
+
+        dfs(root,current);
+
         return total;
     }
-    
-    public void dfs(TreeNode node,String s){
-        
+
+    public void dfs(TreeNode node, int current) {
+
         if(node == null) return;
-        
-        s += String.valueOf(node.val);
+
+        current *= 10;
+
+        current += node.val;
+
         if(node.left == null && node.right == null){
-            total += Integer.parseInt(s);
-        }
-        
-        dfs(node.left,s);
-        dfs(node.right,s);
+            total += current;
+            return;
+        }  
+
+        dfs(node.left,current);
+        dfs(node.right,current);
+
     }
 
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
